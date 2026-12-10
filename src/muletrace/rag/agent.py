@@ -92,7 +92,6 @@ def build_agent(
             return {"error": f"agentic_max_turns ({limit}) reached; finalize answer now."}
         return None
 
-    @tool(name="search_chunks_tool")
     def _search_chunks(text: str, k: int = 5, typology: str | None = None) -> dict[str, Any]:
         """Search AML knowledge chunks using hybrid vector + full-text search."""
         blocked = _guard_turn()
@@ -100,7 +99,6 @@ def build_agent(
             return blocked
         return search_chunks_tool(text, k=k, typology=typology, store=store, embedder=embedder)
 
-    @tool(name="expand_knowledge_tool")
     def _expand_knowledge(chunk_ids: list[str]) -> dict[str, Any]:
         """Expand chunk IDs to related RedFlags, Typologies, Detectors, and neighbouring chunks."""
         blocked = _guard_turn()
@@ -108,7 +106,6 @@ def build_agent(
             return blocked
         return expand_knowledge_tool(chunk_ids, store=store)
 
-    @tool(name="run_detectors_tool")
     def _run_detectors(detector_names: list[str], account_ids: list[str]) -> dict[str, Any]:
         """Run AML Cypher detectors on the given accounts and their 2-hop neighbours."""
         blocked = _guard_turn()
@@ -116,7 +113,6 @@ def build_agent(
             return blocked
         return run_detectors_tool(detector_names, account_ids, store=store)
 
-    @tool(name="trace_funds_tool")
     def _trace_funds(
         victim_id: str, scam_ts: str | None = None, max_hops: int = 5
     ) -> dict[str, Any]:
@@ -126,7 +122,6 @@ def build_agent(
             return blocked
         return trace_funds_tool(victim_id, scam_ts=scam_ts, max_hops=max_hops, store=store)
 
-    @tool(name="expand_network_tool")
     def _expand_network(account_ids: list[str], depth: int = 1) -> dict[str, Any]:
         """Find accounts sharing a Device, Phone, or IP with the given accounts."""
         blocked = _guard_turn()
@@ -138,11 +133,11 @@ def build_agent(
         model=model,
         system_prompt=SYSTEM_PROMPT,
         tools=[
-            _search_chunks,
-            _expand_knowledge,
-            _run_detectors,
-            _trace_funds,
-            _expand_network,
+            tool(name="search_chunks_tool")(_search_chunks),
+            tool(name="expand_knowledge_tool")(_expand_knowledge),
+            tool(name="run_detectors_tool")(_run_detectors),
+            tool(name="trace_funds_tool")(_trace_funds),
+            tool(name="expand_network_tool")(_expand_network),
         ],
         callback_handler=None,
     )
