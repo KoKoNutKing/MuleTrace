@@ -24,6 +24,13 @@ htmlcov/
 # Raw IBM AML download (large; only the cut subgraph in data/ is committed)
 data/raw/
 
+# Demo video build outputs (MP4s, frames, TTS cache)
+demo/out/
+
+# Local demo exports and reusable recording takes
+/demo/out/
+/demo/.work/
+
 # Model cache (sentence-transformers downloads)
 .cache/
 

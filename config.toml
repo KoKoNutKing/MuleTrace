@@ -1,0 +1,56 @@
+# MuleTrace runtime settings. Secrets live in .env, never here.
+
+[store]
+path = "data/muletrace.rl"
+
+[embedding]
+model = "intfloat/multilingual-e5-small"
+dim = 384
+# e5 models need these prefixes; forgetting them hurts recall badly.
+query_prefix = "query: "
+passage_prefix = "passage: "
+
+[retrieval]
+k = 8
+rrf_k = 60
+token_budget = 3000
+
+# Weight per source, by question intent (knowledge | data | mixed).
+[retrieval.weights.knowledge]
+vector = 1.0
+fulltext = 1.0
+graph = 0.6
+detector = 0.4
+
+[retrieval.weights.data]
+vector = 0.4
+fulltext = 0.4
+graph = 0.8
+detector = 1.2
+
+[retrieval.weights.mixed]
+vector = 0.8
+fulltext = 0.8
+graph = 1.0
+detector = 1.0
+
+[detectors]
+# VND threshold for the structuring scenario (generated VND accounts only).
+threshold_vnd = 10_000_000
+near_threshold_ratio = 0.9
+min_hits = 3
+window_h = 3
+
+[traversal]
+max_hops = 5
+max_dwell_h = 24
+supernode_degree = 200
+limit = 500
+
+[llm]
+# Overridden by MULETRACE_PROVIDER / MULETRACE_MODEL_ID / AWS_REGION in .env.
+provider = "none"
+model_id = "global.anthropic.claude-sonnet-5-5"
+region = "ap-southeast-1"
+max_tokens = 1200
+agentic_max_turns = 6

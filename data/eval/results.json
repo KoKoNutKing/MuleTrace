@@ -1,0 +1,1699 @@
+{
+  "k": 8,
+  "total_questions": 25,
+  "summary": [
+    {
+      "retriever": "vector",
+      "questions": 25,
+      "context_recall": 0.6408,
+      "precision_at_k": 0.305,
+      "mean_ms": 2216.13
+    },
+    {
+      "retriever": "hybrid",
+      "questions": 25,
+      "context_recall": 0.6608,
+      "precision_at_k": 0.315,
+      "mean_ms": 69.94
+    },
+    {
+      "retriever": "graph",
+      "questions": 25,
+      "context_recall": 0.9686,
+      "precision_at_k": 0.515,
+      "mean_ms": 3856.22
+    }
+  ],
+  "by_type": [
+    {
+      "retriever": "vector",
+      "type": "knowledge",
+      "questions": 8,
+      "context_recall": 1.0,
+      "precision_at_k": 0.25,
+      "mean_ms": 6768.3
+    },
+    {
+      "retriever": "vector",
+      "type": "data",
+      "questions": 8,
+      "context_recall": 0.3479,
+      "precision_at_k": 0.5,
+      "mean_ms": 74.19
+    },
+    {
+      "retriever": "vector",
+      "type": "mixed",
+      "questions": 9,
+      "context_recall": 0.5817,
+      "precision_at_k": 0.1806,
+      "mean_ms": 73.69
+    },
+    {
+      "retriever": "hybrid",
+      "type": "knowledge",
+      "questions": 8,
+      "context_recall": 1.0,
+      "precision_at_k": 0.25,
+      "mean_ms": 70.05
+    },
+    {
+      "retriever": "hybrid",
+      "type": "data",
+      "questions": 8,
+      "context_recall": 0.3479,
+      "precision_at_k": 0.5,
+      "mean_ms": 65.54
+    },
+    {
+      "retriever": "hybrid",
+      "type": "mixed",
+      "questions": 9,
+      "context_recall": 0.6373,
+      "precision_at_k": 0.2083,
+      "mean_ms": 73.76
+    },
+    {
+      "retriever": "graph",
+      "type": "knowledge",
+      "questions": 8,
+      "context_recall": 1.0,
+      "precision_at_k": 0.25,
+      "mean_ms": 84.02
+    },
+    {
+      "retriever": "graph",
+      "type": "data",
+      "questions": 8,
+      "context_recall": 1.0,
+      "precision_at_k": 0.875,
+      "mean_ms": 670.63
+    },
+    {
+      "retriever": "graph",
+      "type": "mixed",
+      "questions": 9,
+      "context_recall": 0.9127,
+      "precision_at_k": 0.4306,
+      "mean_ms": 10040.92
+    }
+  ],
+  "per_question": [
+    {
+      "id": "q01",
+      "type": "knowledge",
+      "lang": "en",
+      "question": "What is structuring (smurfing) in anti-money laundering, and what red flag defines it?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-STRUCT",
+          "fatf-typologies/structuring.en:structuring-smurfing"
+        ],
+        "accounts": [],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 53736.21,
+          "retrieved_ids": [
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "red-flags:RF-FANIN",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 90.25,
+          "retrieved_ids": [
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "red-flags:RF-FANOUT"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 132.32,
+          "retrieved_ids": [
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "red-flags:RF-FANOUT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "type": "knowledge",
+      "lang": "vi",
+      "question": "Quy định nào đặt ra ngưỡng xác thực sinh trắc học 10 triệu VND cho giao dịch chuyển tiền?",
+      "gold": {
+        "chunks": [
+          "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1"
+        ],
+        "accounts": [],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.125,
+          "ms": 61.9,
+          "retrieved_ids": [
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision",
+            "red-flags.vi:RF-CRYPTO"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.125,
+          "ms": 77.23,
+          "retrieved_ids": [
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "red-flags.vi:RF-CRYPTO",
+            "red-flags.vi:RF-CASH",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.125,
+          "ms": 78.5,
+          "retrieved_ids": [
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "red-flags.vi:RF-CRYPTO",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags.vi:RF-CASH",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "type": "knowledge",
+      "lang": "vi",
+      "question": "Điều 27 quy định những dấu hiệu đáng ngờ nào trong lĩnh vực ngân hàng?",
+      "gold": {
+        "chunks": [
+          "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+          "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1"
+        ],
+        "accounts": [],
+        "flags": []
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 55.82,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 63.38,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 82.09,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "type": "knowledge",
+      "lang": "vi",
+      "question": "Khi nào tổ chức báo cáo phải thực hiện nghĩa vụ nhận biết khách hàng theo Điều 9?",
+      "gold": {
+        "chunks": [
+          "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+          "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1"
+        ],
+        "accounts": [],
+        "flags": []
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 53.86,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 60.31,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 70.9,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "type": "knowledge",
+      "lang": "en",
+      "question": "How does rapid pass-through layering via money mule accounts work?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-PASS",
+          "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+        ],
+        "accounts": [],
+        "flags": [
+          "RF-PASS"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 53.67,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-NOMINEE",
+            "red-flags.vi:RF-PASS",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 76.49,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags:RF-NOMINEE",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 74.47,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags:RF-NOMINEE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "type": "knowledge",
+      "lang": "en",
+      "question": "What distinguishes scatter-gather layering from circular round-tripping?",
+      "gold": {
+        "chunks": [
+          "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+          "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern"
+        ],
+        "accounts": [],
+        "flags": [
+          "RF-SCATTER",
+          "RF-CYCLE"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 62.32,
+          "retrieved_ids": [
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-CYCLE",
+            "red-flags.vi:RF-SCATTER",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 56.53,
+          "retrieved_ids": [
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-CYCLE",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags.vi:RF-SCATTER",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "red-flags:RF-FANIN"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 66.28,
+          "retrieved_ids": [
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-CYCLE",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags.vi:RF-SCATTER",
+            "red-flags:RF-FANIN",
+            "red-flags.vi:RF-CYCLE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "type": "knowledge",
+      "lang": "en",
+      "question": "What red flags signal cash-intensive or offshore shell entity layering?",
+      "gold": {
+        "chunks": [
+          "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+          "red-flags:RF-CASH",
+          "red-flags:RF-OFFSHORE"
+        ],
+        "accounts": [],
+        "flags": [
+          "RF-CASH",
+          "RF-OFFSHORE"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 57.92,
+          "retrieved_ids": [
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "red-flags:RF-OFFSHORE",
+            "red-flags:RF-CASH",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 60.33,
+          "retrieved_ids": [
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "red-flags:RF-OFFSHORE",
+            "red-flags:RF-CASH",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags.vi:RF-OFFSHORE",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 72.99,
+          "retrieved_ids": [
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "red-flags:RF-OFFSHORE",
+            "red-flags:RF-CASH",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags.vi:RF-OFFSHORE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "type": "knowledge",
+      "lang": "vi",
+      "question": "Nghĩa vụ báo cáo giao dịch đáng ngờ theo Điều 26 liên hệ thế nào với các dấu hiệu ở Điều 27?",
+      "gold": {
+        "chunks": [
+          "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+          "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27"
+        ],
+        "accounts": [],
+        "flags": []
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 64.67,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 75.9,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.25,
+          "ms": 94.62,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "type": "data",
+      "lang": "en",
+      "question": "Which transfers indicate structuring activity involving account ACC-STRUCT-01?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-STRUCT-01"
+        ],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.5,
+          "ms": 66.21,
+          "retrieved_ids": [
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-DORMANT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-PASS"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.625,
+          "ms": 67.66,
+          "retrieved_ids": [
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-DORMANT",
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "red-flags:RF-OFFSHORE"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 689.73,
+          "retrieved_ids": [
+            "stat:structuring:ACC-STRUCT-01",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "red-flags.vi:RF-STRUCT",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "type": "data",
+      "lang": "en",
+      "question": "Where did victim V-01's funds go after leaving their account?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-VIC-01",
+          "ACC-PASS-01",
+          "ACC-PASS-OUT-01"
+        ],
+        "flags": [
+          "RF-PASS"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.625,
+          "ms": 65.97,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.625,
+          "ms": 57.61,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags:RF-CYCLE",
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 1.0,
+          "ms": 653.93,
+          "retrieved_ids": [
+            "path:trace:V-01:ACC-VIC-01->ACC-PASS-01->ACC-PASS-OUT-01->ACC-PASS-END-01",
+            "path:rapid_pass_through:ACC-PASS-01->ACC-PASS-OUT-01->ACC-PASS-END-01",
+            "path:rapid_pass_through:ACC-VIC-01->ACC-PASS-01->ACC-PASS-OUT-01",
+            "red-flags:RF-PASS",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "type": "data",
+      "lang": "en",
+      "question": "Where did victim V-03's money go?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-VIC-03",
+          "ACC-SCAT-SRC-01",
+          "ACC-SCAT-COL-01"
+        ],
+        "flags": [
+          "RF-SCATTER"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.375,
+          "ms": 104.05,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.125,
+          "ms": 75.79,
+          "retrieved_ids": [
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision",
+            "red-flags:RF-CYCLE",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 672.32,
+          "retrieved_ids": [
+            "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-03->ACC-SCAT-COL-01",
+            "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-02->ACC-SCAT-COL-01",
+            "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-01->ACC-SCAT-COL-01",
+            "path:scatter_gather:ACC-SCAT-SRC-01->ACC-SCAT-COL-01",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "type": "data",
+      "lang": "en",
+      "question": "Does account ACC-FANOUT-01 disperse funds to unusually many counterparties?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-FANOUT-01"
+        ],
+        "flags": [
+          "RF-FANOUT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.375,
+          "ms": 61.64,
+          "retrieved_ids": [
+            "red-flags:RF-FANOUT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-PASS",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.5,
+          "ms": 69.45,
+          "retrieved_ids": [
+            "red-flags:RF-FANOUT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "red-flags:RF-FANIN",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags.vi:RF-FANOUT",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-NOMINEE"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.75,
+          "ms": 652.57,
+          "retrieved_ids": [
+            "stat:fan_out:ACC-FANOUT-01",
+            "red-flags:RF-FANOUT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "red-flags.vi:RF-FANOUT",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "type": "data",
+      "lang": "en",
+      "question": "Which senders consolidated funds into account ACC-FANIN-01 in a short window?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-FANIN-01"
+        ],
+        "flags": [
+          "RF-FANIN"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.625,
+          "ms": 62.58,
+          "retrieved_ids": [
+            "red-flags:RF-FANIN",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-FANOUT",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags.vi:RF-FANIN"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.5,
+          "ms": 61.75,
+          "retrieved_ids": [
+            "red-flags:RF-FANIN",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-SCATTER",
+            "red-flags:RF-FANOUT",
+            "red-flags.vi:RF-FANIN",
+            "red-flags:RF-CYCLE",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 689.01,
+          "retrieved_ids": [
+            "stat:fan_in:ACC-FANIN-01",
+            "red-flags:RF-FANIN",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags.vi:RF-FANIN",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags:RF-CYCLE",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "type": "data",
+      "lang": "en",
+      "question": "Is account ACC-CYC-01 part of a circular money flow?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-CYC-01",
+          "ACC-CYC-02",
+          "ACC-CYC-03"
+        ],
+        "flags": [
+          "RF-CYCLE"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.5,
+          "ms": 56.17,
+          "retrieved_ids": [
+            "red-flags:RF-CYCLE",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-PASS"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.5,
+          "ms": 62.69,
+          "retrieved_ids": [
+            "red-flags:RF-CYCLE",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-NOMINEE",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 657.38,
+          "retrieved_ids": [
+            "path:cycle:ACC-CYC-01->ACC-CYC-02->ACC-CYC-03",
+            "red-flags:RF-CYCLE",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "type": "data",
+      "lang": "en",
+      "question": "Which other accounts share a device, phone number, or IP address with ACC-SHARED-01?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-SHARED-01",
+          "ACC-SHARED-02"
+        ],
+        "flags": [
+          "RF-SHARED"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.3333,
+          "precision_at_k": 0.5,
+          "ms": 111.52,
+          "retrieved_ids": [
+            "red-flags:RF-SHARED",
+            "red-flags.vi:RF-SHARED",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-SCATTER"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.3333,
+          "precision_at_k": 0.5,
+          "ms": 67.53,
+          "retrieved_ids": [
+            "red-flags:RF-SHARED",
+            "red-flags.vi:RF-SHARED",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "red-flags:RF-PROFILE"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 713.76,
+          "retrieved_ids": [
+            "path:rapid_pass_through:ACC-VIC-05->ACC-PASS-02->ACC-SHARED-01",
+            "stat:shared_device:DEV-MULE-01",
+            "stat:network:device:DEV-MULE-01:ACC-SHARED-01:ACC-SHARED-02",
+            "red-flags:RF-SHARED",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "red-flags.vi:RF-SHARED",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "type": "data",
+      "lang": "en",
+      "question": "Are there any circular flows or rapid pass-through chains around ACC-CYC-04?",
+      "gold": {
+        "chunks": [],
+        "accounts": [
+          "ACC-CYC-04",
+          "ACC-CYC-05",
+          "ACC-CYC-06",
+          "ACC-CYC-07"
+        ],
+        "flags": [
+          "RF-CYCLE"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.2,
+          "precision_at_k": 0.5,
+          "ms": 65.42,
+          "retrieved_ids": [
+            "red-flags:RF-CYCLE",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "red-flags:RF-PASS",
+            "red-flags:RF-CRYPTO",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.2,
+          "precision_at_k": 0.625,
+          "ms": 61.82,
+          "retrieved_ids": [
+            "red-flags:RF-CYCLE",
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "red-flags:RF-CRYPTO",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.875,
+          "ms": 636.38,
+          "retrieved_ids": [
+            "path:cycle:ACC-CYC-04->ACC-CYC-05->ACC-CYC-06->ACC-CYC-07",
+            "red-flags:RF-CYCLE",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags:RF-PASS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Does account ACC-STRUCT-01 show signs of money laundering, and under which rule?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-STRUCT",
+          "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision"
+        ],
+        "accounts": [
+          "ACC-STRUCT-01"
+        ],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.25,
+          "precision_at_k": 0.0,
+          "ms": 65.8,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 79.34,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-26-str.en:dieu-26",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2"
+          ]
+        },
+        "graph": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 717.72,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-26-str.en:dieu-26",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27",
+            "stat:structuring:ACC-STRUCT-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "type": "mixed",
+      "lang": "vi",
+      "question": "Tài khoản ACC-STRUCT-02 có dấu hiệu chia nhỏ giao dịch rửa tiền không và đối chiếu quy định nào?",
+      "gold": {
+        "chunks": [
+          "red-flags.vi:RF-STRUCT",
+          "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27"
+        ],
+        "accounts": [
+          "ACC-STRUCT-02"
+        ],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.125,
+          "ms": 148.53,
+          "retrieved_ids": [
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "red-flags.vi:RF-PROFILE",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.5,
+          "precision_at_k": 0.125,
+          "ms": 69.56,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "red-flags.vi:RF-PROFILE",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2"
+          ]
+        },
+        "graph": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 687.68,
+          "retrieved_ids": [
+            "red-flags.vi:RF-STRUCT",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "stat:structuring:ACC-STRUCT-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Does account ACC-PASS-01 behave like a rapid pass-through mule account, and what typology describes it?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-PASS",
+          "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+        ],
+        "accounts": [
+          "ACC-PASS-01"
+        ],
+        "flags": [
+          "RF-PASS"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 70.83,
+          "retrieved_ids": [
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags.vi:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-NOMINEE",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 68.42,
+          "retrieved_ids": [
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags.vi:RF-PASS",
+            "red-flags:RF-NOMINEE",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-DORMANT"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.5,
+          "ms": 657.62,
+          "retrieved_ids": [
+            "red-flags:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-1",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "red-flags.vi:RF-PASS",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "path:rapid_pass_through:ACC-PASS-01->ACC-PASS-OUT-01->ACC-PASS-END-01",
+            "path:rapid_pass_through:ACC-VIC-01->ACC-PASS-01->ACC-PASS-OUT-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Investigate account ACC-SHARED-02 for coordinated mule network indicators and cite the relevant due diligence rule.",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-SHARED",
+          "law-pcrt-2022/dieu-09-cdd.en:dieu-9"
+        ],
+        "accounts": [
+          "ACC-SHARED-02",
+          "ACC-SHARED-01"
+        ],
+        "flags": [
+          "RF-SHARED"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.6,
+          "precision_at_k": 0.25,
+          "ms": 60.88,
+          "retrieved_ids": [
+            "red-flags:RF-SHARED",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "red-flags:RF-NOMINEE",
+            "law-pcrt-2022/dieu-26-str.en:dieu-26-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.6,
+          "precision_at_k": 0.25,
+          "ms": 66.83,
+          "retrieved_ids": [
+            "red-flags:RF-SHARED",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9",
+            "red-flags:RF-NOMINEE",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.75,
+          "ms": 602.35,
+          "retrieved_ids": [
+            "red-flags:RF-SHARED",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "stat:shared_device:103.200.10.55",
+            "stat:shared_device:DEV-MULE-01",
+            "stat:network:device:DEV-MULE-01:ACC-SHARED-01:ACC-SHARED-02",
+            "stat:network:ip:103.200.10.55:ACC-SHARED-02:ACC-SHARED-03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "type": "mixed",
+      "lang": "en",
+      "question": "What is structuring, and does anyone in the data do it?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-STRUCT",
+          "fatf-typologies/structuring.en:structuring-smurfing"
+        ],
+        "accounts": [
+          "ACC-STRUCT-01"
+        ],
+        "flags": [
+          "RF-STRUCT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 55.47,
+          "retrieved_ids": [
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-STRUCT",
+            "red-flags:RF-PROFILE",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks",
+            "red-flags:RF-DORMANT",
+            "red-flags:RF-SHARED",
+            "red-flags:RF-SCATTER"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 59.08,
+          "retrieved_ids": [
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-STRUCT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "red-flags:RF-PROFILE",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-FANOUT",
+            "fatf-typologies/mule-network.en:coordinated-mule-networks"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.5,
+          "ms": 84686.35,
+          "retrieved_ids": [
+            "red-flags:RF-STRUCT",
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "red-flags:RF-FANOUT",
+            "red-flags:RF-FANIN",
+            "path:scatter_gather:ACC-SCAT-SRC-01->ACC-SCAT-COL-01",
+            "path:scatter_gather:ACC-SCAT-SRC-02->ACC-SCAT-COL-02",
+            "stat:structuring:ACC-STRUCT-01",
+            "stat:structuring:ACC-STRUCT-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Check ACC-SCAT-SRC-01 for scatter-gather layering and explain the matching FATF typology.",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-SCATTER",
+          "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern"
+        ],
+        "accounts": [
+          "ACC-SCAT-SRC-01",
+          "ACC-SCAT-COL-01"
+        ],
+        "flags": [
+          "RF-SCATTER"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.6,
+          "precision_at_k": 0.25,
+          "ms": 63.35,
+          "retrieved_ids": [
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-SCATTER",
+            "red-flags.vi:RF-SCATTER",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/structuring.en:structuring-smurfing",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.6,
+          "precision_at_k": 0.25,
+          "ms": 105.2,
+          "retrieved_ids": [
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags:RF-SCATTER",
+            "red-flags.vi:RF-SCATTER",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 710.76,
+          "retrieved_ids": [
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern",
+            "red-flags.vi:RF-SCATTER",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "path:scatter_gather:ACC-SCAT-SRC-01->ACC-SCAT-COL-01",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Does ACC-FANOUT-02 exhibit fan-out dispersion, and which red flag applies?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-FANOUT",
+          "fatf-typologies/fan-out.en:fan-out-dispersion-pattern"
+        ],
+        "accounts": [
+          "ACC-FANOUT-02"
+        ],
+        "flags": [
+          "RF-FANOUT"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 65.6,
+          "retrieved_ids": [
+            "red-flags:RF-FANOUT",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags.vi:RF-FANOUT",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 73.33,
+          "retrieved_ids": [
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "red-flags:RF-FANOUT",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags.vi:RF-FANOUT",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags:RF-FANIN",
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 701.58,
+          "retrieved_ids": [
+            "red-flags:RF-FANOUT",
+            "fatf-typologies/fan-out.en:fan-out-dispersion-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags.vi:RF-FANOUT",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags:RF-SCATTER",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "stat:fan_out:ACC-FANOUT-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "type": "mixed",
+      "lang": "en",
+      "question": "Does ACC-FANIN-02 show fan-in consolidation, and which banking rule covers suspicious consolidation?",
+      "gold": {
+        "chunks": [
+          "red-flags:RF-FANIN",
+          "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+        ],
+        "accounts": [
+          "ACC-FANIN-02"
+        ],
+        "flags": [
+          "RF-FANIN"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 70.94,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1",
+            "red-flags:RF-FANOUT",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.75,
+          "precision_at_k": 0.25,
+          "ms": 69.71,
+          "retrieved_ids": [
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags.vi:RF-FANIN",
+            "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1"
+          ]
+        },
+        "graph": {
+          "context_recall": 1.0,
+          "precision_at_k": 0.375,
+          "ms": 774.34,
+          "retrieved_ids": [
+            "red-flags:RF-FANIN",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27",
+            "fatf-typologies/fan-in.en:fan-in-consolidation-pattern",
+            "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.en:dieu-27-khoan-2",
+            "red-flags.vi:RF-FANIN",
+            "stat:fan_in:ACC-FANIN-02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "type": "mixed",
+      "lang": "vi",
+      "question": "Tiền của nạn nhân V-05 đi qua những tài khoản nào và vi phạm dấu hiệu đáng ngờ nào?",
+      "gold": {
+        "chunks": [
+          "red-flags.vi:RF-PASS",
+          "red-flags.vi:RF-SHARED"
+        ],
+        "accounts": [
+          "ACC-VIC-05",
+          "ACC-PASS-02",
+          "ACC-SHARED-01"
+        ],
+        "flags": [
+          "RF-PASS",
+          "RF-SHARED"
+        ]
+      },
+      "retrievers": {
+        "vector": {
+          "context_recall": 0.2857,
+          "precision_at_k": 0.0,
+          "ms": 61.84,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1"
+          ]
+        },
+        "hybrid": {
+          "context_recall": 0.2857,
+          "precision_at_k": 0.0,
+          "ms": 72.35,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-1",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26-khoan-1",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27",
+            "law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1"
+          ]
+        },
+        "graph": {
+          "context_recall": 0.7143,
+          "precision_at_k": 0.5,
+          "ms": 829.87,
+          "retrieved_ids": [
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-2",
+            "law-pcrt-2022/dieu-26-str.vi:dieu-26",
+            "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2",
+            "law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1",
+            "path:trace:V-05:ACC-VIC-05->ACC-PASS-02->ACC-SHARED-01",
+            "path:rapid_pass_through:ACC-VIC-05->ACC-PASS-02->ACC-SHARED-01",
+            "stat:shared_device:DEV-MULE-01",
+            "stat:network:device:DEV-MULE-01:ACC-SHARED-01:ACC-SHARED-02"
+          ]
+        }
+      }
+    }
+  ]
+}

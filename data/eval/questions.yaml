@@ -1,0 +1,323 @@
+# 25 eval questions with gold answers (design §13).
+# Authored in M3 BEFORE writing any retriever. Gold answers are frozen after M3.
+# Mix: 8 knowledge (q01-q08), 8 data (q09-q16), 9 mixed (q17-q25).
+# Every chunk id, account id, and red flag code matches the real M1/M2 graph.
+
+questions:
+  # --- 8 KNOWLEDGE QUESTIONS ---
+  - id: q01
+    type: knowledge
+    lang: en
+    question: What is structuring (smurfing) in anti-money laundering, and what red flag defines it?
+    gold_chunks:
+      - red-flags:RF-STRUCT
+      - fatf-typologies/structuring.en:structuring-smurfing
+    gold_accounts: []
+    gold_flags:
+      - RF-STRUCT
+    notes: Pure conceptual definition; vector and hybrid should perform strongly too.
+
+  - id: q02
+    type: knowledge
+    lang: vi
+    question: Quy định nào đặt ra ngưỡng xác thực sinh trắc học 10 triệu VND cho giao dịch chuyển tiền?
+    gold_chunks:
+      - law-pcrt-2022/sbv-biometric-10m.vi:quy-dinh-nhnn-ve-nguong-xac-thuc-sinh-trac-hoc-1
+    gold_accounts: []
+    gold_flags:
+      - RF-STRUCT
+    notes: Vietnamese SBV biometric threshold rule (distinct from AML Law 2022).
+
+  - id: q03
+    type: knowledge
+    lang: vi
+    question: Điều 27 quy định những dấu hiệu đáng ngờ nào trong lĩnh vực ngân hàng?
+    gold_chunks:
+      - law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27
+      - law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27-khoan-1
+    gold_accounts: []
+    gold_flags: []
+    notes: Exact article lookup ("Điều 27"); full-text search shines here.
+
+  - id: q04
+    type: knowledge
+    lang: vi
+    question: Khi nào tổ chức báo cáo phải thực hiện nghĩa vụ nhận biết khách hàng theo Điều 9?
+    gold_chunks:
+      - law-pcrt-2022/dieu-09-cdd.vi:dieu-9
+      - law-pcrt-2022/dieu-09-cdd.vi:dieu-9-khoan-1
+    gold_accounts: []
+    gold_flags: []
+    notes: Customer due diligence article lookup in Vietnamese.
+
+  - id: q05
+    type: knowledge
+    lang: en
+    question: How does rapid pass-through layering via money mule accounts work?
+    gold_chunks:
+      - red-flags:RF-PASS
+      - fatf-typologies/mule-layering.en:layering-via-money-mule-accounts
+    gold_accounts: []
+    gold_flags:
+      - RF-PASS
+    notes: Mule layering typology and RF-PASS definition.
+
+  - id: q06
+    type: knowledge
+    lang: en
+    question: What distinguishes scatter-gather layering from circular round-tripping?
+    gold_chunks:
+      - fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern
+      - fatf-typologies/cycle-round-tripping.en:cycle-round-tripping-pattern
+    gold_accounts: []
+    gold_flags:
+      - RF-SCATTER
+      - RF-CYCLE
+    notes: Multi-typology comparison question.
+
+  - id: q07
+    type: knowledge
+    lang: en
+    question: What red flags signal cash-intensive or offshore shell entity layering?
+    gold_chunks:
+      - fatf-typologies/cash-shell-layering.en:cash-intensive-and-shell-entity-layering
+      - red-flags:RF-CASH
+      - red-flags:RF-OFFSHORE
+    gold_accounts: []
+    gold_flags:
+      - RF-CASH
+      - RF-OFFSHORE
+    notes: Knowledge-only typology with no Cypher detector.
+
+  - id: q08
+    type: knowledge
+    lang: vi
+    question: Nghĩa vụ báo cáo giao dịch đáng ngờ theo Điều 26 liên hệ thế nào với các dấu hiệu ở Điều 27?
+    gold_chunks:
+      - law-pcrt-2022/dieu-26-str.vi:dieu-26
+      - law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27
+    gold_accounts: []
+    gold_flags: []
+    notes: Tests REFERS_TO cross-article edge from Điều 26 to Điều 27.
+
+  # --- 8 DATA QUESTIONS ---
+  - id: q09
+    type: data
+    lang: en
+    question: Which transfers indicate structuring activity involving account ACC-STRUCT-01?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-STRUCT-01
+    gold_flags:
+      - RF-STRUCT
+    notes: Incoming near-10M VND structuring into ACC-STRUCT-01.
+
+  - id: q10
+    type: data
+    lang: en
+    question: Where did victim V-01's funds go after leaving their account?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-VIC-01
+      - ACC-PASS-01
+      - ACC-PASS-OUT-01
+    gold_flags:
+      - RF-PASS
+    notes: Multi-hop forward trace from victim V-01 through rapid pass-through chain.
+
+  - id: q11
+    type: data
+    lang: en
+    question: Where did victim V-03's money go?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-VIC-03
+      - ACC-SCAT-SRC-01
+      - ACC-SCAT-COL-01
+    gold_flags:
+      - RF-SCATTER
+    notes: Victim V-03 funds feed a scatter-gather pattern collected by ACC-SCAT-COL-01.
+
+  - id: q12
+    type: data
+    lang: en
+    question: Does account ACC-FANOUT-01 disperse funds to unusually many counterparties?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-FANOUT-01
+    gold_flags:
+      - RF-FANOUT
+    notes: Fan-out detector on ACC-FANOUT-01 (6 receivers in short window).
+
+  - id: q13
+    type: data
+    lang: en
+    question: Which senders consolidated funds into account ACC-FANIN-01 in a short window?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-FANIN-01
+    gold_flags:
+      - RF-FANIN
+    notes: Fan-in detector on ACC-FANIN-01 (6 distinct senders).
+
+  - id: q14
+    type: data
+    lang: en
+    question: Is account ACC-CYC-01 part of a circular money flow?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-CYC-01
+      - ACC-CYC-02
+      - ACC-CYC-03
+    gold_flags:
+      - RF-CYCLE
+    notes: 3-hop cycle ACC-CYC-01 -> ACC-CYC-02 -> ACC-CYC-03 -> ACC-CYC-01.
+
+  - id: q15
+    type: data
+    lang: en
+    question: Which other accounts share a device, phone number, or IP address with ACC-SHARED-01?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-SHARED-01
+      - ACC-SHARED-02
+    gold_flags:
+      - RF-SHARED
+    notes: Shared device DEV-MULE-01 between ACC-SHARED-01 and ACC-SHARED-02.
+
+  - id: q16
+    type: data
+    lang: en
+    question: Are there any circular flows or rapid pass-through chains around ACC-CYC-04?
+    gold_chunks: []
+    gold_accounts:
+      - ACC-CYC-04
+      - ACC-CYC-05
+      - ACC-CYC-06
+      - ACC-CYC-07
+    gold_flags:
+      - RF-CYCLE
+    notes: 4-hop cycle around ACC-CYC-04..07.
+
+  # --- 9 MIXED QUESTIONS (DATA + KNOWLEDGE / RULES) ---
+  - id: q17
+    type: mixed
+    lang: en
+    question: Does account ACC-STRUCT-01 show signs of money laundering, and under which rule?
+    gold_chunks:
+      - red-flags:RF-STRUCT
+      - law-pcrt-2022/sbv-biometric-10m.en:sbv-10m-vnd-biometric-verification-rule-decision
+    gold_accounts:
+      - ACC-STRUCT-01
+    gold_flags:
+      - RF-STRUCT
+    notes: Signature mixed GraphRAG question (structuring detector + reverse lookup to rule).
+
+  - id: q18
+    type: mixed
+    lang: vi
+    question: Tài khoản ACC-STRUCT-02 có dấu hiệu chia nhỏ giao dịch rửa tiền không và đối chiếu quy định nào?
+    gold_chunks:
+      - red-flags.vi:RF-STRUCT
+      - law-pcrt-2022/dieu-27-banking-signs.vi:dieu-27
+    gold_accounts:
+      - ACC-STRUCT-02
+    gold_flags:
+      - RF-STRUCT
+    notes: Vietnamese mixed structuring question on ACC-STRUCT-02.
+
+  - id: q19
+    type: mixed
+    lang: en
+    question: Does account ACC-PASS-01 behave like a rapid pass-through mule account, and what typology describes it?
+    gold_chunks:
+      - red-flags:RF-PASS
+      - fatf-typologies/mule-layering.en:layering-via-money-mule-accounts
+    gold_accounts:
+      - ACC-PASS-01
+    gold_flags:
+      - RF-PASS
+    notes: Rapid pass-through detector + reverse lookup to RF-PASS and mule layering typology.
+
+  - id: q20
+    type: mixed
+    lang: en
+    question: Investigate account ACC-SHARED-02 for coordinated mule network indicators and cite the relevant due diligence rule.
+    gold_chunks:
+      - red-flags:RF-SHARED
+      - law-pcrt-2022/dieu-09-cdd.en:dieu-9
+    gold_accounts:
+      - ACC-SHARED-02
+      - ACC-SHARED-01
+    gold_flags:
+      - RF-SHARED
+    notes: Shared device/IP detector + reverse lookup to RF-SHARED and CDD Điều 9.
+
+  - id: q21
+    type: mixed
+    lang: en
+    question: What is structuring, and does anyone in the data do it?
+    gold_chunks:
+      - red-flags:RF-STRUCT
+      - fatf-typologies/structuring.en:structuring-smurfing
+    gold_accounts:
+      - ACC-STRUCT-01
+    gold_flags:
+      - RF-STRUCT
+    notes: No account id in question; text triggers structuring detector globally on graph.
+
+  - id: q22
+    type: mixed
+    lang: en
+    question: Check ACC-SCAT-SRC-01 for scatter-gather layering and explain the matching FATF typology.
+    gold_chunks:
+      - red-flags:RF-SCATTER
+      - fatf-typologies/scatter-gather.en:scatter-gather-layering-pattern
+    gold_accounts:
+      - ACC-SCAT-SRC-01
+      - ACC-SCAT-COL-01
+    gold_flags:
+      - RF-SCATTER
+    notes: Scatter-gather detector + reverse lookup to RF-SCATTER and FATF typology.
+
+  - id: q23
+    type: mixed
+    lang: en
+    question: Does ACC-FANOUT-02 exhibit fan-out dispersion, and which red flag applies?
+    gold_chunks:
+      - red-flags:RF-FANOUT
+      - fatf-typologies/fan-out.en:fan-out-dispersion-pattern
+    gold_accounts:
+      - ACC-FANOUT-02
+    gold_flags:
+      - RF-FANOUT
+    notes: Fan-out detector + reverse lookup to RF-FANOUT.
+
+  - id: q24
+    type: mixed
+    lang: en
+    question: Does ACC-FANIN-02 show fan-in consolidation, and which banking rule covers suspicious consolidation?
+    gold_chunks:
+      - red-flags:RF-FANIN
+      - law-pcrt-2022/dieu-27-banking-signs.en:dieu-27
+    gold_accounts:
+      - ACC-FANIN-02
+    gold_flags:
+      - RF-FANIN
+    notes: Fan-in detector + reverse lookup to RF-FANIN and Điều 27.
+
+  - id: q25
+    type: mixed
+    lang: vi
+    question: Tiền của nạn nhân V-05 đi qua những tài khoản nào và vi phạm dấu hiệu đáng ngờ nào?
+    gold_chunks:
+      - red-flags.vi:RF-PASS
+      - red-flags.vi:RF-SHARED
+    gold_accounts:
+      - ACC-VIC-05
+      - ACC-PASS-02
+      - ACC-SHARED-01
+    gold_flags:
+      - RF-PASS
+      - RF-SHARED
+    notes: Vietnamese victim trace from V-05 hitting both rapid pass-through and shared device.

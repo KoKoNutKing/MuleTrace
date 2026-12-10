@@ -1,0 +1,138 @@
+{
+  "Does account ACC-STRUCT-01 show signs of money laundering, and under which rule?": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Account ACC-STRUCT-01 shows signs of money laundering under the rule of structuring, as evidenced by the involvement in 4 near-threshold transfers totaling 38,750,000 VND [S1]. This behavior is characteristic of structuring (smurfing) and is covered under Clause 2 of Article 28 of Vietnam AML Law No. 14/2022/QH15 [C5].",
+    "citations": [
+      {
+        "code": "S1",
+        "evidence_id": "stat:structuring:ACC-STRUCT-01"
+      },
+      {
+        "code": "C5",
+        "evidence_id": "law-pcrt-2022/dieu-28-banking-signs.en:dieu-28-khoan-2"
+      }
+    ],
+    "unverified": []
+  },
+  "Where did victim V-03's money go?": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Victim V-03's money was transferred to ACC-SCAT-SRC-01, then split across ACC-SCAT-MID-01, ACC-SCAT-MID-02, and ACC-SCAT-MID-03, and finally re-collected by ACC-SCAT-COL-01 [P1][P2][P3][P4].",
+    "citations": [
+      {
+        "code": "P1",
+        "evidence_id": "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-03->ACC-SCAT-COL-01"
+      },
+      {
+        "code": "P2",
+        "evidence_id": "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-02->ACC-SCAT-COL-01"
+      },
+      {
+        "code": "P3",
+        "evidence_id": "path:trace:V-03:ACC-VIC-03->ACC-SCAT-SRC-01->ACC-SCAT-MID-01->ACC-SCAT-COL-01"
+      },
+      {
+        "code": "P4",
+        "evidence_id": "path:scatter_gather:ACC-SCAT-SRC-01->ACC-SCAT-COL-01"
+      }
+    ],
+    "unverified": []
+  },
+  "What is structuring, and does anyone in the data do it?": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Structuring, also known as smurfing, involves breaking a larger sum into multiple smaller transfers or deposits calibrated just beneath a reporting, monitoring, or authentication threshold to evade automated alerts while moving substantial aggregate value inconsistent with the customer's KYC profile [C1][C2]. Yes, accounts ACC-STRUCT-01 and ACC-STRUCT-02 in the data exhibit structuring behavior [S1][S2].",
+    "citations": [
+      {
+        "code": "C1",
+        "evidence_id": "red-flags:RF-STRUCT"
+      },
+      {
+        "code": "C2",
+        "evidence_id": "fatf-typologies/structuring.en:structuring-smurfing"
+      },
+      {
+        "code": "S1",
+        "evidence_id": "stat:structuring:ACC-STRUCT-01"
+      },
+      {
+        "code": "S2",
+        "evidence_id": "stat:structuring:ACC-STRUCT-02"
+      }
+    ],
+    "unverified": []
+  },
+  "Does account ACC-PASS-01 behave like a rapid pass-through mule account, and what typology describes it?": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Account ACC-PASS-01 exhibits rapid pass-through mule account behavior as funds leave within minutes of arrival, leaving a near-zero residual balance [P1][P2][C1][C3]. This behavior aligns with the layering via mule accounts typology [C3].",
+    "citations": [
+      {
+        "code": "P1",
+        "evidence_id": "path:rapid_pass_through:ACC-PASS-01->ACC-PASS-OUT-01->ACC-PASS-END-01"
+      },
+      {
+        "code": "P2",
+        "evidence_id": "path:rapid_pass_through:ACC-VIC-01->ACC-PASS-01->ACC-PASS-OUT-01"
+      },
+      {
+        "code": "C1",
+        "evidence_id": "red-flags:RF-PASS"
+      },
+      {
+        "code": "C3",
+        "evidence_id": "fatf-typologies/mule-layering.en:layering-via-money-mule-accounts"
+      }
+    ],
+    "unverified": []
+  },
+  "Investigate account ACC-SHARED-02 for coordinated mule network indicators and cite the relevant due diligence rule.": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Account ACC-SHARED-02 shows indicators of being part of a coordinated mule network, as it shares a device with another account (DEV-MULE-01) and an IP address (103.200.10.55) with yet another account, suggesting centralized control [S1][S2][S3][S4]. This triggers customer due diligence under Vietnam Law on Anti-Money Laundering No. 14/2022/QH15, specifically Clause 2(c) of Article 9, due to suspicion of money laundering through shared devices and IPs [C2][C4].",
+    "citations": [
+      {
+        "code": "S1",
+        "evidence_id": "stat:shared_device:103.200.10.55"
+      },
+      {
+        "code": "S2",
+        "evidence_id": "stat:shared_device:DEV-MULE-01"
+      },
+      {
+        "code": "S3",
+        "evidence_id": "stat:network:device:DEV-MULE-01:ACC-SHARED-01:ACC-SHARED-02"
+      },
+      {
+        "code": "S4",
+        "evidence_id": "stat:network:ip:103.200.10.55:ACC-SHARED-02:ACC-SHARED-03"
+      },
+      {
+        "code": "C2",
+        "evidence_id": "law-pcrt-2022/dieu-09-cdd.en:dieu-9"
+      },
+      {
+        "code": "C4",
+        "evidence_id": "law-pcrt-2022/dieu-09-cdd.en:dieu-9-khoan-1"
+      }
+    ],
+    "unverified": []
+  },
+  "Tài khoản ACC-STRUCT-02 có dấu hiệu chia nhỏ giao dịch rửa tiền không và đối chiếu quy định nào?": {
+    "retriever": "graph",
+    "provider": "bedrock",
+    "text": "Tài khoản ACC-STRUCT-02 có dấu hiệu chia nhỏ giao dịch rửa tiền theo Điều 28, Khoản 2 của Luật Phòng, chống rửa tiền số 14/2022/QH15 [C3] [S1].",
+    "citations": [
+      {
+        "code": "C3",
+        "evidence_id": "law-pcrt-2022/dieu-28-banking-signs.vi:dieu-28-khoan-2"
+      },
+      {
+        "code": "S1",
+        "evidence_id": "stat:structuring:ACC-STRUCT-02"
+      }
+    ],
+    "unverified": []
+  }
+}

@@ -1,0 +1,88 @@
+[project]
+name = "muletrace"
+version = "0.1.0"
+description = "GraphRAG assistant for AML investigators, built on Relate"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "relate-db==1.6.0",
+    "sentence-transformers>=6.3,<7",
+    "torch>=2.4",  # pinned to the CPU index below: no multi-GB CUDA wheels
+    "pydantic>=2.7,<3",
+    "python-frontmatter>=1.1",
+    "markdown-it-py>=3.0",
+    "polars>=1.0",
+    "networkx>=3.3",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "streamlit>=1.68,<2",
+    "neo4j-viz>=1.14,<2",
+]
+
+[project.optional-dependencies]
+# LLM generation and agent. Core retrieval, evidence and eval run without it.
+llm = [
+    "strands-agents==1.69.0",
+    "boto3>=1.35",
+    "anthropic>=0.40",
+]
+
+[project.scripts]
+muletrace = "muletrace.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "hypothesis>=6.100",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-PyYAML",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/muletrace"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not eval'"
+markers = [
+    "integration: ingests into a real Relate store (slower)",
+    "eval: runs the 25-question eval on data/muletrace.rl (make eval)",
+    "llm: needs a live LLM provider; skipped when MULETRACE_PROVIDER=none",
+]
+
+[tool.coverage.run]
+source = ["src/muletrace"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/demo/*.py" = ["E501", "RUF001", "RUF003"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+files = ["src/muletrace"]

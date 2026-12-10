@@ -1,0 +1,70 @@
+{
+  "seed": 7,
+  "base_ts": "2026-06-01T09:00:00+00:00",
+  "victims": {
+    "V-01": "ACC-VIC-01",
+    "V-02": "ACC-VIC-02",
+    "V-03": "ACC-VIC-03",
+    "V-04": "ACC-VIC-04",
+    "V-05": "ACC-VIC-05"
+  },
+  "detectors": {
+    "structuring": [
+      "ACC-STRUCT-01",
+      "ACC-STRUCT-02",
+      "ACC-STRUCT-03"
+    ],
+    "rapid_pass_through": [
+      "ACC-PASS-01",
+      "ACC-PASS-OUT-01",
+      "ACC-PASS-02",
+      "ACC-PASS-03"
+    ],
+    "fan_out": [
+      "ACC-FANOUT-01",
+      "ACC-FANOUT-02"
+    ],
+    "fan_in": [
+      "ACC-FANIN-01",
+      "ACC-FANIN-02"
+    ],
+    "scatter_gather": [
+      "ACC-SCAT-SRC-01",
+      "ACC-SCAT-COL-01",
+      "ACC-SCAT-SRC-02",
+      "ACC-SCAT-COL-02"
+    ],
+    "cycle": [
+      "ACC-CYC-01",
+      "ACC-CYC-02",
+      "ACC-CYC-03",
+      "ACC-CYC-04",
+      "ACC-CYC-05",
+      "ACC-CYC-06",
+      "ACC-CYC-07"
+    ],
+    "shared_device": [
+      "ACC-SHARED-01",
+      "ACC-SHARED-02",
+      "ACC-SHARED-03",
+      "ACC-SHARED-04"
+    ]
+  },
+  "shared_identifiers": {
+    "Device": "DEV-MULE-01",
+    "Phone": "+84901000101",
+    "IP": "103.200.10.55"
+  },
+  "clean_accounts": [
+    "ACC-CLEAN-01",
+    "ACC-CLEAN-02",
+    "ACC-CLEAN-03",
+    "ACC-CLEAN-04",
+    "ACC-CLEAN-05",
+    "ACC-CLEAN-06",
+    "ACC-CLEAN-07",
+    "ACC-CLEAN-08",
+    "ACC-CLEAN-09",
+    "ACC-CLEAN-10"
+  ]
+}
